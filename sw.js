@@ -1,7 +1,7 @@
 /* Wall Climber 3D - Service Worker: offline spielbar, online immer die neueste Version.
    Vorlage: tools/pwa.ts setzt Speichername und Dateiliste ein und schreibt dist/sw.js.
    Der Name darf NICHT mit "wallclimber-" anfangen: Das 2D-Spiel liegt auf derselben Adresse und raeumt solche Speicher auf. */
-const CACHE = 'wc3d-d58673f', FILES = ["./","./index.html","./manifest.webmanifest","./assets/index-BJunksKo.css","./assets/index-CZnE0IZ_.js","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable.png"];
+const CACHE = 'wc3d-68ba8ec', FILES = ["./","./index.html","./manifest.webmanifest","./assets/index-lk9OKmNi.css","./assets/index-DMEaDNL6.js","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable.png"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((u) => c.add(new Request(u, { cache: 'reload' }))))).then(() => self.skipWaiting()));
 });

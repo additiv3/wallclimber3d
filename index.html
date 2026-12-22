@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;none&#39;">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wall Climber 3D">
+<meta name="theme-color" content="#2f8fe8">
+<link rel="icon" href="data:,">
+<title>Wall Climber 3D</title>
+<meta name="claude:search" content="Wall Climber 3D ist ein buntes 3D-Jump'n'Run für Handy und Computer. Eine Kletterfigur läuft, springt, macht Wandsprünge und Dashes durch zwei Welten mit acht Leveln und zwei Endgegnern. Inseln dienen als Oberwelt-Karte. Auch: Plattformer, Hüpfspiel, platformer game.">
+  <script type="module" crossorigin src="./assets/index-CZnE0IZ_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BJunksKo.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="ui">
+  <div id="hud" class="layer">
+    <div class="pill"><i class="coin"></i><b id="h-coins">0</b></div>
+    <div class="pill gems"><i class="gem"></i><i class="gem"></i><i class="gem"></i></div>
+    <div class="sp"></div>
+    <div id="boss"><i></i><i></i><i></i></div>
+    <div class="pill" id="h-time">0:00</div>
+    <button id="pausebtn" aria-label="Pause"><s></s><s></s></button>
+  </div>
+  <div id="touch" class="layer">
+    <div id="zone"></div>
+    <div id="stick"><div id="nub"></div></div>
+    <button id="b-dash">Dash</button>
+    <button id="b-jump">Sprung</button>
+  </div>
+  <div id="tip"></div>
+  <div id="title" class="layer center">
+    <h1><span>Wall</span><span>Climber</span><em>3D</em></h1>
+    <div class="foot"><button class="big" id="startbtn">Losklettern</button><button id="update">Neue Version da – antippen zum Laden</button><small id="ver"></small></div>
+  </div>
+  <div id="map" class="layer">
+    <div class="topbar"><div class="pill"><i class="coin"></i><b id="m-coins">0</b></div><div class="pill"><i class="gem on"></i><b id="m-gems">0</b></div><div class="pill"><i class="egg on"></i><b id="m-eggs">0</b></div><div class="sp"></div>
+      <button class="chip" id="shopbtn">Outfits</button>      <button class="chip" data-t="music">Musik</button><button class="chip" data-t="sfx">Sound</button></div>
+    <div class="card"><button class="arrow" id="prev" aria-label="Voriges Level">‹</button>
+      <div class="info"><small id="c-no"></small><h2 id="c-name"></h2><div class="row"><span class="gems"><i class="gem"></i><i class="gem"></i><i class="gem"></i></span><i class="egg" id="c-egg"></i><i class="medal" id="c-medal"></i><span id="c-best"></span></div></div>
+      <button class="big" id="playbtn">Start</button><button class="arrow" id="next" aria-label="Nächstes Level">›</button></div>
+  </div>
+  <div id="shop" class="layer"><div class="panel"><div class="shead"><h2>Outfits</h2><div class="pill"><i class="coin"></i><b id="s-coins">0</b></div><button class="big" id="shopback">Fertig</button></div>
+    <div class="scroll"><h3>Kleidung</h3><div class="items" id="s-fits"></div><h3>Kopfbedeckung</h3><div class="items" id="s-hats"></div></div></div></div>
+  <div id="pause" class="layer center dim"><div class="panel"><h2>Pause</h2><button class="big" data-a="resume">Weiter</button><button data-a="restart">Level neu starten</button><button data-a="map">Zur Karte</button>
+    <div class="row"><button class="chip" data-t="music">Musik</button><button class="chip" data-t="sfx">Sound</button></div>
+    <p class="keys">Laufen: Pfeile oder A/D · Springen: Leertaste · Dash: Umschalt oder J · Stampfen: runter in der Luft</p></div></div>
+  <div id="win" class="layer center"><div class="panel"><h2>Gipfel erreicht!</h2><div class="gems bigg"><i class="gem"></i><i class="gem"></i><i class="gem"></i></div>
+    <div class="row"><i class="medal" id="w-medal"></i><b id="w-mname"></b><i class="egg" id="w-egg"></i></div>
+    <div class="stats"><div><small>Zeit</small><b id="w-time"></b></div><div><small>Bestzeit</small><b id="w-best"></b></div><div><small>Münzen</small><b id="w-coins"></b></div></div><p id="w-note"></p>
+    <button class="big" data-a="map">Weiter</button><button data-a="restart">Nochmal</button></div></div>
+  <div id="iris"></div>
+</div>
+</body>
+</html>

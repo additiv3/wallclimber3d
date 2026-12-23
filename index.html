@@ -14,19 +14,19 @@
 <link rel="preload" href="./assets/kiko-Df78rG93.woff" as="font" type="font/woff" crossorigin>
 <title>Kollege Schnürrschuh rettet Weihnachten</title>
 <meta name="claude:search" content="Kollege Schnürrschuh rettet Weihnachten ist ein buntes 3D-Jump'n'Run für Handy und Computer. Kollege Schnürrschuh läuft, springt, macht Wandsprünge und Dashes durch vier Welten mit 37 Leveln und vier Endgegnern, sammelt die Splitter des Weihnachtssterns und geheime Trophäen und reist auf der Weltkarte durch Portale. Auch: Plattformer, Hüpfspiel, platformer game.">
-  <script type="module" crossorigin src="./assets/index-BPBt0B1O.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C6Mq4pE-.css">
+  <script type="module" crossorigin src="./assets/index-Eh4kw56Z.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CjqO20ND.css">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
   <link rel="icon" type="image/png" sizes="64x64" href="./icons/icon-64.png">
-  <meta name="description" content="Der Weihnachtsstern ist zerbrochen! Hilf Kollege Schnürrschuh, alle Splitter zu finden: vier Welten, 37 Level, vier Bosse. Direkt im Browser spielen, am Handy oder am Computer.">
+  <meta name="description" content="Der Weihnachtsstern ist zerbrochen! Hilf Kollege Schnürrschuh, alle Splitter zu finden: vier Welten, 37 Level, Minispiele, Schatten-Duelle und vier fette Bosse. Direkt im Browser spielen, am Handy oder am Computer.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://additiv3.github.io/wallclimber3d/">
   <meta property="og:site_name" content="Kollege Schnürrschuh rettet Weihnachten">
   <meta property="og:locale" content="de_DE">
   <meta property="og:title" content="Kollege Schnürrschuh rettet Weihnachten">
-  <meta property="og:description" content="Der Weihnachtsstern ist zerbrochen! Hilf Kollege Schnürrschuh, alle Splitter zu finden: vier Welten, 37 Level, vier Bosse. Direkt im Browser spielen, am Handy oder am Computer.">
+  <meta property="og:description" content="Der Weihnachtsstern ist zerbrochen! Hilf Kollege Schnürrschuh, alle Splitter zu finden: vier Welten, 37 Level, Minispiele, Schatten-Duelle und vier fette Bosse. Direkt im Browser spielen, am Handy oder am Computer.">
   <meta property="og:image" content="https://additiv3.github.io/wallclimber3d/vorschau.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
 <canvas id="gl"></canvas>
 <div id="ui">
   <div id="hud" class="layer">
-    <div class="hl"><span class="num"><i data-i="coin"></i><b id="h-coins">0</b></span><span class="num" id="p-balls"><i data-i="ball"></i><b id="h-balls">0/5</b></span></div>
+    <div class="hl"><span class="num" id="p-lives"><i data-i="schuh"></i><b id="h-lives">10</b></span><span class="num" id="p-coins"><i data-i="coin"></i><b id="h-coins">0</b></span><span class="num" id="p-balls"><i data-i="ball"></i><b id="h-balls">0/5</b></span></div>
     <div class="hm"><div class="slots" id="h-stars"></div><div id="ghbar"><i></i></div><div id="boss"><b class="ol"></b><span></span></div></div>
     <div class="hr"><button class="rb" id="pausebtn" aria-label="Pause"><i data-i="pause"></i></button><span class="num" id="h-time">0:00</span><span id="h-pow"></span></div>
   </div>
@@ -58,17 +58,17 @@
     <img id="logo" src="./assets/logo-C-w3WT9-.svg" alt="Kollege Schnürrschuh rettet Weihnachten">
     <div class="foot">
       <div id="lights" role="progressbar" aria-label="Lädt"></div>
-      <button class="btn go xl" id="startbtn"><i data-i="play"></i><span>Los geht’s</span></button>
-      <button class="btn gold" id="update"><i data-i="spark"></i><span>Neue Version laden</span></button>
+      <button class="btn go xl" id="startbtn"><i data-i="play"></i><span>Let’s go</span></button>
+      <button class="btn gold" id="update"><i data-i="spark"></i><span>Update holen</span></button>
       <small id="ver"></small>
     </div>
   </div>
 
-  <div id="story" class="layer"><div id="s-flash"></div><button class="btn" id="s-skip"><span>Überspringen</span><i data-i="play"></i></button><img id="s-logo" src="./assets/logo-C-w3WT9-.svg" alt=""><p id="s-text" class="ol" aria-live="polite"></p></div>
+  <div id="story" class="layer"><div id="s-flash"></div><button class="btn" id="s-skip"><span>Skip</span><i data-i="play"></i></button><img id="s-logo" src="./assets/logo-C-w3WT9-.svg" alt=""><p id="s-text" class="ol" aria-live="polite"></p></div>
 
   <div id="map" class="layer">
     <div class="mtop">
-      <div class="stats"><span class="num"><i data-i="star"></i><b id="m-gems">0</b></span><span class="num"><i data-i="cup"></i><b id="m-eggs">0</b></span><span class="num"><i data-i="coin"></i><b id="m-coins">0</b></span></div>
+      <div class="stats"><span class="num"><i data-i="star"></i><b id="m-gems">0</b></span><span class="num"><i data-i="cup"></i><b id="m-eggs">0</b></span><span class="num"><i data-i="coin"></i><b id="m-coins">0</b></span><span class="num"><i data-i="schuh"></i><b id="m-lives">10</b></span></div>
       <div class="side"><button class="rb go" data-go="atlas" aria-label="Alle Welten"><i data-i="map"></i></button><button class="rb gold" data-go="shop" aria-label="Outfits"><i data-i="shirt"></i><u class="dot"></u></button><button class="rb red" data-go="album" aria-label="Trophäen"><i data-i="cup"></i></button><button class="rb" data-go="settings" aria-label="Einstellungen"><i data-i="gear"></i></button></div>
       <div class="panel lcard" id="lcard"><div class="ribbon"><span id="c-no"></span></div>
         <div class="info"><h2 id="c-name"></h2><div class="slots" id="c-stars"></div><div class="best"><span id="c-medal"></span><span id="c-best"></span><button id="c-share" aria-label="Geist deiner Bestzeit verschicken"><i data-i="share"></i></button></div><div class="duel" id="c-duel"></div></div>
@@ -80,12 +80,12 @@
 
   <div id="card" class="layer"><div class="snowfall"></div><div class="cin"><small id="k-world"></small><h1 class="ol" id="k-name"></h1><div class="slots" id="k-stars"></div><p id="k-tip"></p></div><div id="k-lights"></div></div>
 
-  <div id="shop" class="layer"><div class="panel sheet"><div class="ribbon"><span>Outfits</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button>
+  <div id="shop" class="layer"><div class="panel sheet"><div class="ribbon"><span>Dein Drip</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button>
     <div class="tabs"><button class="tab" data-tab="fit"><i data-i="shirt"></i>Kleidung</button><button class="tab" data-tab="hat"><i data-i="hat"></i>Mützen</button><span class="num"><i data-i="coin"></i><b id="s-coins">0</b></span></div>
     <div class="scroll"><div class="items" id="s-list"></div></div></div></div>
 
   <div id="album" class="layer dim"><div class="panel sheet"><div class="ribbon"><span>Trophäen</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button>
-    <div class="tabs"><p>In jedem Level ist eine geheime Trophäe versteckt.</p><span class="num"><i data-i="cup"></i><b id="a-count">0</b></span></div>
+    <div class="tabs"><p>In jedem Level steckt eine. Augen auf!</p><span class="num"><i data-i="cup"></i><b id="a-count">0</b></span></div>
     <div class="scroll"><div class="items" id="a-list"></div></div></div></div>
 
   <div id="settings" class="layer dim center"><div class="panel"><div class="ribbon"><span>Einstellungen</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button>
@@ -94,19 +94,23 @@
 
   <div id="layout" class="layer"><div class="lbar"><b id="l-name"></b><div class="lrow"><button class="rb" id="l-minus" aria-label="Kleiner"><i data-i="minus"></i></button><span id="l-size"></span><button class="rb" id="l-plus" aria-label="Größer"><i data-i="plus"></i></button><button class="rb red" id="l-reset" aria-label="Zurücksetzen"><i data-i="again"></i></button><button class="btn go" id="l-done"><i data-i="ok"></i><span>Fertig</span></button></div><small id="l-hint"></small></div></div>
 
-  <div id="help" class="layer dim center"><div class="panel"><div class="ribbon"><span>So geht’s</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button><div class="body" id="help-list"></div></div></div>
+  <div id="help" class="layer dim center"><div class="panel"><div class="ribbon"><span>So läuft das</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button><div class="body" id="help-list"></div></div></div>
 
   <div id="pause" class="layer dim center"><div class="panel"><div class="ribbon"><span>Pause</span></div><div class="body split">
     <div class="pl"><h3 id="p-name"></h3><div id="p-list"></div></div>
-    <div class="pbtn"><button class="btn go" data-a="resume"><i data-i="play"></i><span>Weiter</span></button><button class="btn" data-a="restart"><i data-i="again"></i><span>Neustart</span></button><button class="btn red" data-a="map"><i data-i="map"></i><span>Karte</span></button>
+    <div class="pbtn"><button class="btn go" data-a="resume"><i data-i="play"></i><span>Weiter</span></button><button class="btn" data-a="restart"><i data-i="again"></i><span>Von vorn</span></button><button class="btn red" data-a="map"><i data-i="map"></i><span>Karte</span></button>
       <div class="row"><button class="rb" data-go="settings" aria-label="Einstellungen"><i data-i="gear"></i></button><button class="rb gold" data-go="help" aria-label="Steuerung"><i data-i="pad"></i></button></div>
       <div class="row test" id="p-test"><button data-a="cheat">Test: Level schaffen</button><button data-a="cheatsec" id="p-sec">Geheimer Ausgang</button></div></div></div></div></div>
 
-  <div id="win" class="layer center"><div class="panel"><div class="ribbon"><span id="w-head">Gipfel erreicht!</span></div><div class="body">
+  <div id="win" class="layer center"><div class="panel"><div class="ribbon"><span id="w-head">Stabil!</span></div><div class="body">
     <div class="wstars" id="w-stars"></div>
     <div class="wrow"><div><small>Zeit</small><b id="w-time"></b></div><div id="w-medal"></div><div><small>Münzen</small><b id="w-coins"></b></div></div>
-    <p id="w-note" class="note"></p><p id="w-duel" class="duel"></p>
+    <p id="w-los" class="los"><i data-i="los"></i><span>Alle Kugeln: ein Los für die Bude!</span></p><p id="w-note" class="note"></p><p id="w-duel" class="duel"></p>
     <div class="row"><button class="rb gold" id="w-share" aria-label="Geist verschicken"><i data-i="share"></i></button><button class="btn" data-a="restart"><i data-i="again"></i><span>Nochmal</span></button><button class="btn go" data-a="map"><span>Weiter</span><i data-i="play"></i></button></div></div></div></div>
+
+  <div id="lost" class="layer dim center"><div class="panel"><div class="ribbon"><span>Komplett lost</span></div><div class="body"><div class="big" id="o-pic"></div><p id="o-text"></p><div class="row"><button class="btn red" data-a="map"><i data-i="map"></i><span>Karte</span></button><button class="btn go" data-a="restart"><i data-i="again"></i><span>Nochmal</span></button></div></div></div></div>
+
+  <div id="prize" class="layer center"><div class="panel"><div class="ribbon"><span id="b-head">Stabil!</span></div><div class="body"><div class="big" id="b-score"></div><div class="loot" id="b-loot"></div><p id="b-note" class="note"></p><div class="row"><button class="btn go" data-a="map"><span>Weiter</span><i data-i="play"></i></button></div></div></div></div>
 
   <div id="end" class="layer center"><div class="panel"><div class="ribbon"><span>Frohe Weihnachten!</span></div><div class="body">
     <p id="e-text"></p>
@@ -115,7 +119,7 @@
     <button class="btn go" id="endbtn"><span>Weiter</span><i data-i="play"></i></button></div></div></div>
 
   <div id="share" class="layer dim center"><div class="panel"><div class="ribbon"><span>Geist verschicken</span></div><button class="rb red x" id="g-close" aria-label="Schließen"><i data-i="close"></i></button><div class="body"><i data-i="ghost" class="boo"></i><p id="g-what"></p><label class="field"><span>Dein Name</span><input id="g-name" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Name"></label><div class="row"><button class="btn" id="g-copy"><i data-i="ok"></i><span>Kopieren</span></button><button class="btn go" id="g-send"><i data-i="share"></i><span>Teilen</span></button></div></div></div></div>
-  <div id="gift" class="layer dim center"><div class="panel"><div class="ribbon"><span>Herausforderung!</span></div><div class="body"><i data-i="ghost" class="boo"></i><p id="y-text"></p><p id="y-own" class="soft"></p><div class="row"><button class="btn" id="y-no"><span>Lieber nicht</span></button><button class="btn go" id="y-yes"><i data-i="play"></i><span>Annehmen</span></button></div></div></div></div>
+  <div id="gift" class="layer dim center"><div class="panel"><div class="ribbon"><span>1 gegen 1!</span></div><div class="body"><i data-i="ghost" class="boo"></i><p id="y-text"></p><p id="y-own" class="soft"></p><div class="row"><button class="btn" id="y-no"><span>Ne, lass</span></button><button class="btn go" id="y-yes"><i data-i="play"></i><span>Easy</span></button></div></div></div></div>
   <div id="paste" class="layer dim center"><div class="panel"><div class="ribbon"><span>Geist laden</span></div><button class="rb red x" id="v-close" aria-label="Schließen"><i data-i="close"></i></button><div class="body"><p id="v-note"></p><textarea id="v-text" rows="3" spellcheck="false" autocomplete="off" aria-label="Nachricht mit dem Link"></textarea><div class="row"><button class="btn" id="v-clip"><i data-i="plus"></i><span>Einfügen</span></button><button class="btn go" id="v-go"><i data-i="ok"></i><span>Laden</span></button></div></div></div></div>
   <div id="pin" class="layer dim center"><div class="panel"><div class="ribbon"><span>Zahlen</span></div><div class="body"><b id="pin-out"></b><div id="pin-keys"></div></div></div></div>
   <div id="ask" class="layer dim center"><div class="panel"><div class="ribbon"><span>Sicher?</span></div><div class="body"><p id="ask-text"></p><div class="row"><button class="btn go" id="ask-no"><span>Behalten</span></button><button class="btn red" id="ask-yes"><i data-i="trash"></i><span>Löschen</span></button></div></div></div></div>

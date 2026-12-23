@@ -13,8 +13,8 @@
 <link rel="preload" href="./assets/kiko-Df78rG93.woff" as="font" type="font/woff" crossorigin>
 <title>Wall Climber 3D</title>
 <meta name="claude:search" content="Wall Climber 3D ist ein buntes 3D-Jump'n'Run für Handy und Computer. Eine Kletterfigur läuft, springt, macht Wandsprünge und Dashes durch vier Welten mit 24 Leveln und vier Endgegnern, sammelt Sterne und geheime Trophäen und reist auf der Weltkarte durch Portale. Auch: Plattformer, Hüpfspiel, platformer game.">
-  <script type="module" crossorigin src="./assets/index-jYeOxXnt.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dh0uMlmE.css">
+  <script type="module" crossorigin src="./assets/index-BKUUWzBr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-24TfF8up.css">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
   <link rel="icon" type="image/png" sizes="64x64" href="./icons/icon-64.png">
@@ -45,7 +45,7 @@
     <div id="jumpzone"></div>
     <div id="stick"><div id="nub"></div></div>
     <button id="b-dash" class="tb"><u></u><i data-i="dash"></i><b>Dash</b></button>
-    <button id="b-stomp" class="tb"><u></u><i data-i="bash"></i><b>Bash</b></button>
+    <button id="b-stomp" class="tb"><u></u><i data-i="bash"></i><i data-i="play" class="st"></i><b>Bash</b><b class="st">Start</b></button>
     <button id="b-jump" class="tb"><u></u><i data-i="jump"></i><b>Jump</b></button>
   </div>
   <div id="banner"></div>
@@ -65,15 +65,14 @@
   <div id="map" class="layer">
     <div class="mtop">
       <div class="stats"><span class="num ol"><i data-i="star"></i><b id="m-gems">0</b></span><span class="num ol"><i data-i="cup"></i><b id="m-eggs">0</b></span><span class="num ol"><i data-i="coin"></i><b id="m-coins">0</b></span></div>
-      <div class="side"><button class="rb" data-go="settings" aria-label="Einstellungen"><i data-i="gear"></i></button><button class="rb gold" data-go="shop" aria-label="Outfits"><i data-i="shirt"></i><u class="dot"></u></button><button class="rb red" data-go="album" aria-label="Trophäen"><i data-i="cup"></i></button></div>
+      <div class="side"><button class="rb go" data-go="atlas" aria-label="Alle Welten"><i data-i="map"></i></button><button class="rb gold" data-go="shop" aria-label="Outfits"><i data-i="shirt"></i><u class="dot"></u></button><button class="rb red" data-go="album" aria-label="Trophäen"><i data-i="cup"></i></button><button class="rb" data-go="settings" aria-label="Einstellungen"><i data-i="gear"></i></button></div>
+      <div class="panel lcard" id="lcard"><div class="ribbon"><span id="c-no"></span></div>
+        <div class="info"><h2 id="c-name"></h2><div class="slots" id="c-stars"></div><div class="best"><span id="c-medal"></span><span id="c-best"></span></div></div>
+        <button class="btn go" id="playbtn"><i data-i="play"></i><span>Start</span></button></div>
     </div>
-    <div class="worlds" id="m-worlds"></div>
-    <div class="panel lcard"><div class="ribbon"><span id="c-no"></span></div>
-      <button class="rb arrow" id="prev" aria-label="Voriges Level"><i data-i="left"></i></button>
-      <div class="info"><h2 id="c-name"></h2><div class="slots" id="c-stars"></div><div class="best"><span id="c-medal"></span><span id="c-best"></span></div></div>
-      <button class="btn go" id="playbtn"><i data-i="play"></i><span>Start</span></button>
-      <button class="rb arrow" id="next" aria-label="Nächstes Level"><i data-i="right"></i></button></div>
   </div>
+
+  <div id="atlas" class="layer dim center"><div class="panel"><div class="ribbon"><span>Alle Welten</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button><div class="body asplit"><div class="isles" id="t-list"></div><div id="t-info"></div></div></div></div>
 
   <div id="card" class="layer"><div class="snowfall"></div><div class="cin"><small id="k-world"></small><h1 class="ol" id="k-name"></h1><div class="slots" id="k-stars"></div><p id="k-tip"></p></div><div id="k-lights"></div></div>
 

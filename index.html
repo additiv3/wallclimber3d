@@ -11,53 +11,89 @@
 <meta name="apple-mobile-web-app-title" content="Wall Climber 3D">
 <meta name="theme-color" content="#2f8fe8">
 <link rel="icon" href="data:,">
+<link rel="preload" href="./assets/kiko-Df78rG93.woff" as="font" type="font/woff" crossorigin>
 <title>Wall Climber 3D</title>
-<meta name="claude:search" content="Wall Climber 3D ist ein buntes 3D-Jump'n'Run für Handy und Computer. Eine Kletterfigur läuft, springt, macht Wandsprünge und Dashes durch zwei Welten mit acht Leveln und zwei Endgegnern. Inseln dienen als Oberwelt-Karte. Auch: Plattformer, Hüpfspiel, platformer game.">
-  <script type="module" crossorigin src="./assets/index-DMEaDNL6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-lk9OKmNi.css">
+<meta name="claude:search" content="Wall Climber 3D ist ein buntes 3D-Jump'n'Run für Handy und Computer. Eine Kletterfigur läuft, springt, macht Wandsprünge und Dashes durch vier Welten mit 24 Leveln und vier Endgegnern, sammelt Sterne und geheime Trophäen und reist auf der Weltkarte durch Portale. Auch: Plattformer, Hüpfspiel, platformer game.">
+  <script type="module" crossorigin src="./assets/index-BvTjPVRf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-5WO7gzT9.css">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/icon-180.png">
 </head>
-<body>
+<body data-s="load">
 <canvas id="gl"></canvas>
 <div id="ui">
   <div id="hud" class="layer">
-    <div class="pill"><i class="coin"></i><b id="h-coins">0</b></div>
-    <div class="pill gems"><i class="gem"></i><i class="gem"></i><i class="gem"></i></div>
-    <div class="sp"></div>
-    <div id="boss"><i></i><i></i><i></i></div>
-    <div class="pill" id="h-time">0:00</div>
-    <button id="pausebtn" aria-label="Pause"><s></s><s></s></button>
+    <div class="hl"><span class="num ol"><i data-i="coin"></i><b id="h-coins">0</b></span><span class="num ol" id="p-balls"><i data-i="ball"></i><b id="h-balls">0/5</b></span></div>
+    <div class="hm"><div class="slots" id="h-stars"></div><div id="ghbar"><i></i></div><div id="boss"><b class="ol"></b><span></span></div></div>
+    <div class="hr"><button class="rb" id="pausebtn" aria-label="Pause"><i data-i="pause"></i></button><span class="num ol" id="h-time">0:00</span><span id="h-pow"></span></div>
   </div>
   <div id="touch" class="layer">
     <div id="zone"></div>
     <div id="stick"><div id="nub"></div></div>
-    <button id="b-dash">Dash</button>
-    <button id="b-stomp">Stampf</button>
-    <button id="b-jump">Sprung</button>
+    <button id="b-dash" class="tb"><u></u><i data-i="dash"></i><b>Dash</b></button>
+    <button id="b-stomp" class="tb"><u></u><i data-i="bash"></i><b>Bash</b></button>
+    <button id="b-jump" class="tb"><u></u><i data-i="jump"></i><b>Jump</b></button>
   </div>
-  <div id="tip"></div>
-  <div id="title" class="layer center">
-    <h1><span>Wall</span><span>Climber</span><em>3D</em></h1>
-    <div class="foot"><button class="big" id="startbtn">Losklettern</button><button id="update">Neue Version da – antippen zum Laden</button><small id="ver"></small></div>
+  <div id="banner"></div>
+  <div id="tip"><i data-i="bulb"></i><span></span></div>
+
+  <div id="title" class="layer show">
+    <button class="rb" data-go="settings" aria-label="Einstellungen"><i data-i="gear"></i></button>
+    <img id="logo" src="./assets/logo-DxZces2e.svg" alt="Wall Climber 3D">
+    <div class="foot">
+      <div id="lights" role="progressbar" aria-label="Lädt"></div>
+      <button class="btn go xl" id="startbtn"><i data-i="play"></i><span>Los geht’s</span></button>
+      <button class="btn gold" id="update"><i data-i="spark"></i><span>Neue Version laden</span></button>
+      <small id="ver"></small>
+    </div>
   </div>
+
   <div id="map" class="layer">
-    <div class="topbar"><div class="pill"><i class="coin"></i><b id="m-coins">0</b></div><div class="pill"><i class="gem on"></i><b id="m-gems">0</b></div><div class="pill"><i class="egg on"></i><b id="m-eggs">0</b></div><div class="sp"></div>
-      <button class="chip" id="shopbtn">Outfits</button><button class="chip" data-t="music">Musik</button><button class="chip" data-t="sfx">Sound</button></div>
-    <div class="card"><button class="arrow" id="prev" aria-label="Voriges Level">‹</button>
-      <div class="info"><small id="c-no"></small><h2 id="c-name"></h2><div class="row"><span class="gems"><i class="gem"></i><i class="gem"></i><i class="gem"></i></span><i class="egg" id="c-egg"></i><i class="medal" id="c-medal"></i><span id="c-best"></span></div></div>
-      <button class="big" id="playbtn">Start</button><button class="arrow" id="next" aria-label="Nächstes Level">›</button></div>
+    <div class="mtop">
+      <div class="stats"><span class="num ol"><i data-i="star"></i><b id="m-gems">0</b></span><span class="num ol"><i data-i="cup"></i><b id="m-eggs">0</b></span><span class="num ol"><i data-i="coin"></i><b id="m-coins">0</b></span></div>
+      <div class="side"><button class="rb" data-go="settings" aria-label="Einstellungen"><i data-i="gear"></i></button><button class="rb gold" data-go="shop" aria-label="Outfits"><i data-i="shirt"></i><u class="dot"></u></button><button class="rb red" data-go="album" aria-label="Trophäen"><i data-i="cup"></i></button></div>
+    </div>
+    <div class="worlds" id="m-worlds"></div>
+    <div class="panel lcard"><div class="ribbon"><span id="c-no"></span></div>
+      <button class="rb arrow" id="prev" aria-label="Voriges Level"><i data-i="left"></i></button>
+      <div class="info"><h2 id="c-name"></h2><div class="slots" id="c-stars"></div><div class="best"><span id="c-medal"></span><span id="c-best"></span></div></div>
+      <button class="btn go" id="playbtn"><i data-i="play"></i><span>Start</span></button>
+      <button class="rb arrow" id="next" aria-label="Nächstes Level"><i data-i="right"></i></button></div>
   </div>
-  <div id="shop" class="layer"><div class="panel"><div class="shead"><h2>Outfits</h2><div class="pill"><i class="coin"></i><b id="s-coins">0</b></div><button class="big" id="shopback">Fertig</button></div>
-    <div class="scroll"><h3>Kleidung</h3><div class="items" id="s-fits"></div><h3>Kopfbedeckung</h3><div class="items" id="s-hats"></div></div></div></div>
-  <div id="pause" class="layer center dim"><div class="panel"><h2>Pause</h2><button class="big" data-a="resume">Weiter</button><button data-a="restart">Level neu starten</button><button data-a="map">Zur Karte</button>
-    <div class="row"><button class="chip" data-t="music">Musik</button><button class="chip" data-t="sfx">Sound</button></div>
-    <p class="keys">Laufen: Pfeile oder WASD, in alle Richtungen · Springen: Leertaste, in der Luft nochmal für den Doppelsprung · Dash: Umschalt oder J · Stampfen: C oder E in der Luft · Am Handy: Stick zweimal antippen und ziehen macht auch einen Dash</p></div></div>
-  <div id="win" class="layer center"><div class="panel"><h2>Gipfel erreicht!</h2><div class="gems bigg"><i class="gem"></i><i class="gem"></i><i class="gem"></i></div>
-    <div class="row"><i class="medal" id="w-medal"></i><b id="w-mname"></b><i class="egg" id="w-egg"></i></div>
-    <div class="stats"><div><small>Zeit</small><b id="w-time"></b></div><div><small>Bestzeit</small><b id="w-best"></b></div><div><small>Münzen</small><b id="w-coins"></b></div></div><p id="w-note"></p>
-    <button class="big" data-a="map">Weiter</button><button data-a="restart">Nochmal</button></div></div>
-  <div id="iris"></div>
+
+  <div id="card" class="layer"><div class="snowfall"></div><div class="cin"><small id="k-world"></small><h1 class="ol" id="k-name"></h1><div class="slots" id="k-stars"></div><p id="k-tip"></p></div><div id="k-lights"></div></div>
+
+  <div id="shop" class="layer"><div class="panel sheet"><div class="ribbon"><span>Outfits</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button>
+    <div class="tabs"><button class="tab" data-tab="fit"><i data-i="shirt"></i>Kleidung</button><button class="tab" data-tab="hat"><i data-i="hat"></i>Mützen</button><span class="num ol"><i data-i="coin"></i><b id="s-coins">0</b></span></div>
+    <div class="scroll"><div class="items" id="s-list"></div></div></div></div>
+
+  <div id="album" class="layer dim"><div class="panel sheet"><div class="ribbon"><span>Trophäen</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button>
+    <div class="tabs"><p>In jedem Level ist eine geheime Trophäe versteckt.</p><span class="num ol"><i data-i="cup"></i><b id="a-count">0</b></span></div>
+    <div class="scroll"><div class="items" id="a-list"></div></div></div></div>
+
+  <div id="settings" class="layer dim center"><div class="panel"><div class="ribbon"><span>Einstellungen</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button>
+    <div class="body two" id="set-list"></div></div></div>
+
+  <div id="help" class="layer dim center"><div class="panel"><div class="ribbon"><span>So geht’s</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button><div class="body" id="help-list"></div></div></div>
+
+  <div id="pause" class="layer dim center"><div class="panel"><div class="ribbon"><span>Pause</span></div><div class="body split">
+    <div class="pl"><h3 id="p-name"></h3><div id="p-list"></div></div>
+    <div class="pbtn"><button class="btn go" data-a="resume"><i data-i="play"></i><span>Weiter</span></button><button class="btn" data-a="restart"><i data-i="again"></i><span>Neustart</span></button><button class="btn red" data-a="map"><i data-i="map"></i><span>Karte</span></button>
+      <div class="row"><button class="rb" data-go="settings" aria-label="Einstellungen"><i data-i="gear"></i></button><button class="rb gold" data-go="help" aria-label="Steuerung"><i data-i="pad"></i></button></div></div></div></div></div>
+
+  <div id="win" class="layer center"><div class="panel"><div class="ribbon"><span id="w-head">Gipfel erreicht!</span></div><div class="body">
+    <div class="wstars" id="w-stars"></div>
+    <div class="wrow"><div><small>Zeit</small><b id="w-time"></b></div><div id="w-medal"></div><div><small>Münzen</small><b id="w-coins"></b></div></div>
+    <p id="w-note" class="note"></p>
+    <div class="row"><button class="btn" data-a="restart"><i data-i="again"></i><span>Nochmal</span></button><button class="btn go" data-a="map"><span>Weiter</span><i data-i="play"></i></button></div></div></div></div>
+
+  <div id="end" class="layer center"><div class="panel"><div class="ribbon"><span>Frohe Weihnachten!</span></div><div class="body">
+    <p>Du hast alle vier Welten geschafft. Danke fürs Mitklettern!</p>
+    <div class="wrow"><div><small>Sterne</small><b id="e-stars"></b></div><div><small>Trophäen</small><b id="e-cups"></b></div><div><small>Gold</small><b id="e-gold"></b></div></div>
+    <p id="e-note" class="note"></p>
+    <button class="btn go" id="endbtn"><span>Weiter</span><i data-i="play"></i></button></div></div></div>
+
+  <div id="ask" class="layer dim center"><div class="panel"><div class="ribbon"><span>Sicher?</span></div><div class="body"><p id="ask-text"></p><div class="row"><button class="btn go" id="ask-no"><span>Behalten</span></button><button class="btn red" id="ask-yes"><i data-i="trash"></i><span>Löschen</span></button></div></div></div></div>
 </div>
 </body>
 </html>

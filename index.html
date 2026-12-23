@@ -10,14 +10,27 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Wall Climber 3D">
 <meta name="theme-color" content="#2f8fe8">
-<link rel="icon" href="data:,">
 <link rel="preload" href="./assets/kiko-Df78rG93.woff" as="font" type="font/woff" crossorigin>
 <title>Wall Climber 3D</title>
 <meta name="claude:search" content="Wall Climber 3D ist ein buntes 3D-Jump'n'Run für Handy und Computer. Eine Kletterfigur läuft, springt, macht Wandsprünge und Dashes durch vier Welten mit 24 Leveln und vier Endgegnern, sammelt Sterne und geheime Trophäen und reist auf der Weltkarte durch Portale. Auch: Plattformer, Hüpfspiel, platformer game.">
-  <script type="module" crossorigin src="./assets/index-BvTjPVRf.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-5WO7gzT9.css">
+  <script type="module" crossorigin src="./assets/index-jYeOxXnt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dh0uMlmE.css">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/icon-64.png">
+  <meta name="description" content="Buntes 3D-Jump&#39;n&#39;Run: vier Welten, 24 Level, vier Bosse. Direkt im Browser spielen, am Handy oder am Computer.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://additiv3.github.io/wallclimber3d/">
+  <meta property="og:site_name" content="Wall Climber 3D">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Wall Climber 3D">
+  <meta property="og:description" content="Buntes 3D-Jump&#39;n&#39;Run: vier Welten, 24 Level, vier Bosse. Direkt im Browser spielen, am Handy oder am Computer.">
+  <meta property="og:image" content="https://additiv3.github.io/wallclimber3d/vorschau.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kiko winkt vor seinem Dorf, daneben das Logo von Wall Climber 3D">
 </head>
 <body data-s="load">
 <canvas id="gl"></canvas>
@@ -29,6 +42,7 @@
   </div>
   <div id="touch" class="layer">
     <div id="zone"></div>
+    <div id="jumpzone"></div>
     <div id="stick"><div id="nub"></div></div>
     <button id="b-dash" class="tb"><u></u><i data-i="dash"></i><b>Dash</b></button>
     <button id="b-stomp" class="tb"><u></u><i data-i="bash"></i><b>Bash</b></button>
@@ -72,7 +86,10 @@
     <div class="scroll"><div class="items" id="a-list"></div></div></div></div>
 
   <div id="settings" class="layer dim center"><div class="panel"><div class="ribbon"><span>Einstellungen</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button>
+    <div class="tabs"><button class="tab" data-set="game"><i data-i="gear"></i>Spiel</button><button class="tab" data-set="ctrl"><i data-i="pad"></i>Steuerung</button></div>
     <div class="body two" id="set-list"></div></div></div>
+
+  <div id="layout" class="layer"><div class="lbar"><b id="l-name"></b><div class="lrow"><button class="rb" id="l-minus" aria-label="Kleiner"><i data-i="minus"></i></button><span id="l-size"></span><button class="rb" id="l-plus" aria-label="Größer"><i data-i="plus"></i></button><button class="rb red" id="l-reset" aria-label="Zurücksetzen"><i data-i="again"></i></button><button class="btn go" id="l-done"><i data-i="ok"></i><span>Fertig</span></button></div><small id="l-hint"></small></div></div>
 
   <div id="help" class="layer dim center"><div class="panel"><div class="ribbon"><span>So geht’s</span></div><button class="rb red x" data-back aria-label="Schließen"><i data-i="close"></i></button><div class="body" id="help-list"></div></div></div>
 
